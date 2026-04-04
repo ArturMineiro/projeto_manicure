@@ -1,7 +1,11 @@
 import { MessageCircle } from "lucide-react";
 import bannermanicure from "../assets/images/lenimanicurebanner.png";
+import PixQrCodeModal from "./QrCodePix";
+import { useState } from "react";
 
 const Hero = () => {
+  const [openPix, setOpenPix] = useState(false);
+
   return (
     <section
       id="home"
@@ -17,22 +21,34 @@ const Hero = () => {
             Cuidado, delicadeza e arte em cada detalhe. Transforme suas unhas
             com quem entende de elegância e bem-estar.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-            <a
-              href="https://wa.me/5521981872757"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white rounded-full text-lg font-medium transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+          <div className="flex flex-col gap-4 justify-center md:justify-start items-center md:items-start">
+            {/* Linha de cima */}
+            <div className="flex flex-col sm:flex-row gap-4 w-full">
+              <a
+                href="https://wa.me/5521981872757"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white rounded-full text-lg font-medium transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                <MessageCircle size={20} />
+                Agendar via WhatsApp
+              </a>
+
+              <a
+                href="#services"
+                className="px-8 py-4 bg-white border border-gray-200 text-gray-700 rounded-full text-lg font-medium hover:bg-gray-50 transition-colors text-center"
+              >
+                Ver Tabela de Preços
+              </a>
+            </div>
+
+            {/* Botão de baixo */}
+            <button
+              onClick={() => setOpenPix(true)}
+              className="w-full sm:w-auto px-8 py-4 bg-green-600 text-white rounded-full text-lg font-medium hover:bg-green-700 transition-all shadow-lg hover:shadow-xl"
             >
-              <MessageCircle size={20} />
-              Agendar via WhatsApp
-            </a>
-            <a
-              href="#services"
-              className="px-8 py-4 bg-white border border-gray-200 text-gray-700 rounded-full text-lg font-medium hover:bg-gray-50 transition-colors"
-            >
-              Ver Tabela de Preços
-            </a>
+              Pagar via Pix
+            </button>
           </div>
         </div>
         <div className="md:w-1/2 relative">
@@ -46,6 +62,7 @@ const Hero = () => {
           <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl -z-10"></div>
         </div>
       </div>
+      <PixQrCodeModal isOpen={openPix} onClose={() => setOpenPix(false)} />
     </section>
   );
 };

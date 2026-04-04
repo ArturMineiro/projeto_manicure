@@ -6,13 +6,12 @@ import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 import WhatsAppBtn from "./components/WhatsAppBtn";
-import ChristmasModal from "./components/ChristmasModal";
 
 const App = () => {
   return (
     <div className="min-h-screen bg-neutral-50 font-sans text-stone-800">
       <Header />
-      <ChristmasModal />
+      {/*  <ChristmasModal />*/}
       <Hero />
       <About />
       <Services />
