@@ -1,76 +1,105 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { contact } from "../data/content";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const menuItems = [
     { label: "Início", href: "#home" },
     { label: "Sobre", href: "#about" },
     { label: "Serviços", href: "#services" },
     { label: "Trabalhos", href: "#gallery" },
+    { label: "Contato", href: "#contact" },
   ];
 
+  const solid = isScrolled || isMenuOpen;
+
   return (
-    <nav className="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid
+          ? "bg-blush/90 backdrop-blur-md shadow-sm shadow-brand-dark/5"
+          : "bg-transparent"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
-          <div className="flex-shrink-0 flex items-center">
-            <span className="font-serif text-2xl font-bold text-brand-primary">
-              Leni Manicure
+        <div
+          className={`flex justify-between items-center transition-all ${
+            solid ? "h-16" : "h-20"
+          }`}
+        >
+          <a href="#home" className="flex items-baseline gap-2 leading-none">
+            <span className="font-serif italic text-3xl font-bold text-brand-dark">
+              Leni
             </span>
-          </div>
+            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-gold">
+              Manicure
+            </span>
+          </a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="hover:text-brand-primary transition-colors"
+                className="relative text-sm font-medium text-ink/80 transition-colors hover:text-brand-primary after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-brand-primary after:transition-all hover:after:w-full"
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="#contact"
-              className="px-5 py-2 bg-brand-primary text-white rounded-full hover:bg-brand-dark transition-colors shadow-md"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-brand-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-primary"
             >
               Agendar
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={toggleMenu}
-              className="text-gray-600 hover:text-brand-primary"
-            >
-              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
+          <button
+            onClick={toggleMenu}
+            className="md:hidden text-brand-dark hover:text-brand-primary"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
         </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+        <div className="md:hidden border-t border-brand-dark/10 bg-blush">
+          <div className="px-6 pt-4 pb-6 space-y-1 text-center">
             {menuItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={toggleMenu}
-                className="block px-3 py-2 text-gray-700 hover:text-brand-primary"
+                className="block py-3 font-serif text-xl text-brand-dark hover:text-brand-primary"
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="#contact"
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
               onClick={toggleMenu}
-              className="block mt-4 px-5 py-3 bg-brand-primary text-white rounded-lg mx-4"
+              className="btn-primary mt-4 w-full"
             >
               Agendar Horário
             </a>

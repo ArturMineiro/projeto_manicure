@@ -1,9 +1,12 @@
 // src/data/content.ts
 
+export type ServiceCategory = "Unhas" | "Depilação" | "Cabelos";
+
 export interface Service {
   name: string;
   price: string;
   desc: string;
+  category: ServiceCategory;
 }
 
 export interface Testimonial {
@@ -11,49 +14,64 @@ export interface Testimonial {
   text: string;
 }
 
+export const contact = {
+  whatsappUrl: "https://wa.me/5521981872757",
+  whatsappLabel: "(21) 98187-2757",
+  instagramUrl: "https://www.instagram.com/leni_manicure/",
+  instagramLabel: "@leni_manicure",
+};
+
 export const services: Service[] = [
   // --- UNHAS ---
   {
     name: "Manicure (Mão)",
     price: "R$ 35,00",
     desc: "Cutilagem funda, esmaltação e hidratação.",
+    category: "Unhas",
   },
   {
     name: "Pedicure (Pé)",
     price: "R$ 35,00",
     desc: "Cuidado completo para a saúde dos seus pés.",
+    category: "Unhas",
   },
   {
     name: "Pé e Mão (Pacote)",
     price: "R$ 70,00",
     desc: "O combo perfeito para estar sempre pronta.",
+    category: "Unhas",
   },
 
   // --- DEPILAÇÃO ---
   {
-    name: "Depilação - Meia Perna",
+    name: "Meia Perna",
     price: "R$ 35,00",
     desc: "Pele lisinha do joelho para baixo.",
+    category: "Depilação",
   },
   {
-    name: "Depilação - Perna Inteira",
+    name: "Perna Inteira",
     price: "R$ 70,00",
     desc: "Toque suave e liberdade total.",
+    category: "Depilação",
   },
   {
-    name: "Depilação - Axila",
+    name: "Axila",
     price: "R$ 25,00",
     desc: "Higiene, conforto e durabilidade.",
+    category: "Depilação",
   },
   {
-    name: "Depilação - Buço",
+    name: "Buço",
     price: "R$ 25,00",
     desc: "Remoção delicada dos pelos faciais.",
+    category: "Depilação",
   },
   {
-    name: "Depilação - Contorno",
+    name: "Contorno",
     price: "R$ 35,00",
     desc: "Acabamento perfeito para o desenho do rosto.",
+    category: "Depilação",
   },
 
   // --- CABELOS ---
@@ -61,11 +79,13 @@ export const services: Service[] = [
     name: "Aplicação de Tinta",
     price: "R$ 35,00",
     desc: "Renove sua cor com aplicação profissional.",
+    category: "Cabelos",
   },
   {
     name: "Botox Capilar",
     price: "A partir de R$ 130,00",
     desc: "Alinhamento dos fios, brilho e redução de volume.",
+    category: "Cabelos",
   },
 ];
 

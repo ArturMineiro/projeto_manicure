@@ -6,17 +6,22 @@ import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 import WhatsAppBtn from "./components/WhatsAppBtn";
+import { useReveal } from "./hooks/useReveal";
 
 const App = () => {
+  useReveal();
+
   return (
-    <div className="min-h-screen bg-neutral-50 font-sans text-stone-800">
+    <div className="min-h-screen bg-blush font-sans text-ink antialiased">
       <Header />
       {/*  <ChristmasModal />*/}
-      <Hero />
-      <About />
-      <Services />
-      <Gallery />
-      <Testimonials />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Gallery />
+        <Testimonials />
+      </main>
       <Footer />
       <WhatsAppBtn />
     </div>

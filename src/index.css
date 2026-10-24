@@ -4,4 +4,47 @@
 
 html {
   scroll-behavior: smooth; /* Rolagem suave ao clicar no menu */
+  scroll-padding-top: 5rem; /* Compensa o header fixo */
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold;
+  }
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: "";
+    @apply h-px w-8 bg-gold/60;
+  }
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-bold text-ink leading-tight;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-primary px-8 py-4 font-semibold text-white shadow-lg shadow-brand-primary/25 transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-xl;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-dark/20 bg-white/70 px-8 py-4 font-semibold text-brand-dark backdrop-blur transition-all hover:border-brand-primary hover:text-brand-primary;
+  }
+}
+
+/* Revelação suave ao rolar a página */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

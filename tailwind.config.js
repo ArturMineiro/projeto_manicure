@@ -7,15 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-primary': '#be185d',
-        'brand-light': '#fce7f3',
-        'brand-dark': '#831843',
-        'gold': '#d4af37',
+        'brand-primary': '#b0436e',
+        'brand-light': '#f8e4ea',
+        'brand-dark': '#5c1f3a',
+        'blush': '#fdf6f3',
+        'nude': '#efdcd3',
+        'ink': '#2a1a22',
+        'gold': '#c9a25f',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         serif: ['Playfair Display', 'serif'],
-      }
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.8s ease-out both',
+        'float': 'float 6s ease-in-out infinite',
+      },
     },
   },
   plugins: [],
