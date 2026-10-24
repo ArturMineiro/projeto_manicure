@@ -21,6 +21,34 @@ export const contact = {
   instagramLabel: "@leni_manicure",
 };
 
+export interface Brownie {
+  name: string;
+  desc: string;
+}
+
+// Monta o link do WhatsApp já com a mensagem escrita
+export const whatsappWithText = (text: string) =>
+  `${contact.whatsappUrl}?text=${encodeURIComponent(text)}`;
+
+export const brownies: Brownie[] = [
+  {
+    name: "Brownie Tradicional",
+    desc: "Casquinha crocante por fora e bem molhadinho por dentro.",
+  },
+  // {
+  //   name: "Brownie com Sorvete",
+  //   desc: "Servido com sorvete de creme. A sobremesa perfeita.",
+  // },
+  // {
+  //   name: "Caixinha para Presente",
+  //   desc: "Brownies embalados com carinho para presentear quem você ama.",
+  // },
+  {
+    name: "Encomenda para Festas",
+    desc: "Quantidades maiores para aniversários e comemorações.",
+  },
+];
+
 export const services: Service[] = [
   // --- UNHAS ---
   {

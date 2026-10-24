@@ -14,6 +14,8 @@ export default {
         'nude': '#efdcd3',
         'ink': '#2a1a22',
         'gold': '#c9a25f',
+        'cocoa': '#4a2c22',
+        'cocoa-light': '#f4ebe3',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
