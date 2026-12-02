@@ -4,7 +4,7 @@ import About from "./components/About";
 import Services from "./components/Services";
 import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
-import Brownies from "./components/Brownies";
+// import Brownies from "./components/Brownies"; // seção oculta por enquanto
 import Footer from "./components/Footer";
 import WhatsAppBtn from "./components/WhatsAppBtn";
 import { useReveal } from "./hooks/useReveal";
@@ -22,7 +22,7 @@ const App = () => {
         <Services />
         <Gallery />
         <Testimonials />
-        <Brownies />
+        {/* <Brownies /> */}
       </main>
       <Footer />
       <WhatsAppBtn />

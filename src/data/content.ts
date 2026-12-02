@@ -53,19 +53,19 @@ export const services: Service[] = [
   // --- UNHAS ---
   {
     name: "Manicure (Mão)",
-    price: "R$ 35,00",
+    price: "R$ 40,00",
     desc: "Cutilagem funda, esmaltação e hidratação.",
     category: "Unhas",
   },
   {
     name: "Pedicure (Pé)",
-    price: "R$ 35,00",
+    price: "R$ 40,00",
     desc: "Cuidado completo para a saúde dos seus pés.",
     category: "Unhas",
   },
   {
     name: "Pé e Mão (Pacote)",
-    price: "R$ 70,00",
+    price: "R$ 80,00",
     desc: "O combo perfeito para estar sempre pronta.",
     category: "Unhas",
   },
@@ -73,7 +73,7 @@ export const services: Service[] = [
   // --- DEPILAÇÃO ---
   {
     name: "Meia Perna",
-    price: "R$ 35,00",
+    price: "R$ 40,00",
     desc: "Pele lisinha do joelho para baixo.",
     category: "Depilação",
   },
@@ -85,19 +85,19 @@ export const services: Service[] = [
   },
   {
     name: "Axila",
-    price: "R$ 25,00",
+    price: "R$ 30,00",
     desc: "Higiene, conforto e durabilidade.",
     category: "Depilação",
   },
   {
     name: "Buço",
-    price: "R$ 25,00",
+    price: "R$ 20,00",
     desc: "Remoção delicada dos pelos faciais.",
     category: "Depilação",
   },
   {
     name: "Contorno",
-    price: "R$ 35,00",
+    price: "R$ 40,00",
     desc: "Acabamento perfeito para o desenho do rosto.",
     category: "Depilação",
   },
@@ -105,13 +105,13 @@ export const services: Service[] = [
   // --- CABELOS ---
   {
     name: "Aplicação de Tinta",
-    price: "R$ 35,00",
+    price: "R$ 40,00",
     desc: "Renove sua cor com aplicação profissional.",
     category: "Cabelos",
   },
   {
     name: "Botox Capilar",
-    price: "A partir de R$ 130,00",
+    price: "A partir de R$ 150,00",
     desc: "Alinhamento dos fios, brilho e redução de volume.",
     category: "Cabelos",
   },

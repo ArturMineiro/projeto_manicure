@@ -19,7 +19,7 @@ const Header = () => {
     { label: "Sobre", href: "#about" },
     { label: "Serviços", href: "#services" },
     { label: "Trabalhos", href: "#gallery" },
-    { label: "Brownies", href: "#brownies" },
+    // { label: "Brownies", href: "#brownies" }, // seção oculta por enquanto
     { label: "Contato", href: "#contact" },
   ];
 
